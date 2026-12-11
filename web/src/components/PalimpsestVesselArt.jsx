@@ -569,27 +569,37 @@ export function PalimpsestMiniVessel({
           strokeWidth="0.9"
         />
 
-        {/* Variant-customized submerged ink-quill fronds */}
-        {variant === 'reference' ? (
+        {/* Variant-customized submerged ink-quill fronds with living underwater sway */}
+        <g className="vessel-frond-sway">
+          {variant === 'reference' ? (
+            <>
+              <path d="M38 75 Q36 55, 28 38 Q39 48, 42 75 Z" fill="#182A12" opacity="0.88" />
+              <path d="M41 75 Q46 50, 58 34 Q53 54, 45 75 Z" fill="#1F3517" opacity="0.9" />
+              <path d="M44 75 Q56 58, 65 45 Q56 64, 47 75 Z" fill="#29441D" opacity="0.76" />
+            </>
+          ) : variant === 'manuscript' ? (
+            <>
+              <path d="M42 75 Q43 49, 53 31 Q50 53, 46 75 Z" fill="#162711" opacity="0.92" />
+              <path d="M40 75 Q33 56, 27 43 Q37 56, 43 75 Z" fill="#233A19" opacity="0.84" />
+            </>
+          ) : (
+            <>
+              <path d="M39 75 Q42 51, 55 34 Q50 55, 44 75 Z" fill="#172812" opacity="0.9" />
+              <path d="M38 75 Q31 56, 26 42 Q36 55, 41 75 Z" fill="#213818" opacity="0.85" />
+              <path d="M43 75 Q55 57, 64 43 Q55 63, 46 75 Z" fill="#2A451E" opacity="0.74" />
+            </>
+          )}
+        </g>
+
+        {/* Ascending luminous micro-bubbles inside active vessels */}
+        {active && (
           <>
-            <path d="M38 75 Q36 55, 28 38 Q39 48, 42 75 Z" fill="#182A12" opacity="0.88" />
-            <path d="M41 75 Q46 50, 58 34 Q53 54, 45 75 Z" fill="#1F3517" opacity="0.9" />
-            <path d="M44 75 Q56 58, 65 45 Q56 64, 47 75 Z" fill="#29441D" opacity="0.76" />
-          </>
-        ) : variant === 'manuscript' ? (
-          <>
-            <path d="M42 75 Q43 49, 53 31 Q50 53, 46 75 Z" fill="#162711" opacity="0.92" />
-            <path d="M40 75 Q33 56, 27 43 Q37 56, 43 75 Z" fill="#233A19" opacity="0.84" />
-          </>
-        ) : (
-          <>
-            <path d="M39 75 Q42 51, 55 34 Q50 55, 44 75 Z" fill="#172812" opacity="0.9" />
-            <path d="M38 75 Q31 56, 26 42 Q36 55, 41 75 Z" fill="#213818" opacity="0.85" />
-            <path d="M43 75 Q55 57, 64 43 Q55 63, 46 75 Z" fill="#2A451E" opacity="0.74" />
+            <circle cx="34" cy={Math.min(68, liqTop + 20)} r="1.4" fill="rgba(244, 253, 198, 0.72)" className="vessel-micro-bubble" />
+            <circle cx="56" cy={Math.min(68, liqTop + 24)} r="1.1" fill="rgba(232, 248, 168, 0.65)" className="vessel-micro-bubble b-2" />
           </>
         )}
 
-        {/* Liquid Meniscus Surface */}
+        {/* Breathing Liquid Meniscus Surface */}
         <ellipse
           cx="46"
           cy={liqTop}
@@ -598,6 +608,7 @@ export function PalimpsestMiniVessel({
           fill={`url(#vessel-meniscus-${uid})`}
           stroke="rgba(246, 253, 198, 0.72)"
           strokeWidth="0.9"
+          className="vessel-meniscus-breathe"
         />
       </g>
 

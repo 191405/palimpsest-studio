@@ -11,18 +11,17 @@ WORKDIR /app
 ENV NODE_ENV=production
 ENV HOST=0.0.0.0
 ENV PORT=3000
-ENV PALIMPSEST_DB=/data/palimpsest.sqlite
+ENV PALIMPSEST_DB=/tmp/palimpsest.sqlite
 
 COPY package*.json ./
 COPY server.js ./
 COPY src/ ./src/
 COPY --from=web-builder /app/web/dist ./web/dist
 
-RUN mkdir -p /data && chown -R node:node /app /data
+RUN mkdir -p /data /tmp && chown -R node:node /app /data
 USER node
 
 EXPOSE 3000
-VOLUME ["/data"]
 
 HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
   CMD wget -qO- http://127.0.0.1:3000/api/health || exit 1

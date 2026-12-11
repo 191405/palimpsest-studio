@@ -1548,6 +1548,216 @@ html[data-theme='dark'] .pavilion-auth-card {
   50% { transform: scale(1.2); opacity: 0.95; }
 }
 
+/* ==========================================================================
+   PALIMPSEST Original Evolutionary Motion System
+   (Celadon Caustics, Vellum Strata, Capillary Meniscus & Living Vessels)
+   ========================================================================== */
+.palimpsest-ambient-strata {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.caustic-ribbon {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(56px);
+  opacity: 0.24;
+  will-change: transform;
+}
+
+.palimpsest-ambient-strata.is-subtle .caustic-ribbon {
+  opacity: 0.14;
+}
+
+.caustic-ribbon.ribbon-1 {
+  width: 520px;
+  height: 220px;
+  top: -90px;
+  right: 12%;
+  background: radial-gradient(ellipse at center, color-mix(in srgb, var(--c-signal-glow) 62%, transparent), transparent 72%);
+  animation: causticDriftA 19s ease-in-out infinite alternate;
+}
+
+.caustic-ribbon.ribbon-2 {
+  width: 440px;
+  height: 200px;
+  bottom: -80px;
+  left: 8%;
+  background: radial-gradient(ellipse at center, color-mix(in srgb, var(--c-signal) 48%, transparent), transparent 72%);
+  animation: causticDriftB 24s ease-in-out infinite alternate;
+}
+
+.strata-mote {
+  position: absolute;
+  border-radius: 65% 35% 60% 40%;
+  background: var(--c-signal-glow);
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.strata-mote.m-1 { width: 5px; height: 5px; left: 16%; bottom: 14%; animation: moteRise 14s ease-in-out 0s infinite; }
+.strata-mote.m-2 { width: 4px; height: 6px; left: 48%; bottom: 8%; animation: moteRise 18s ease-in-out 3.5s infinite; }
+.strata-mote.m-3 { width: 6px; height: 4px; left: 78%; bottom: 18%; animation: moteRise 16s ease-in-out 7s infinite; }
+.strata-mote.m-4 { width: 3.5px; height: 3.5px; left: 88%; bottom: 10%; animation: moteRise 20s ease-in-out 10s infinite; }
+
+@keyframes causticDriftA {
+  0% { transform: translate3d(0, 0, 0) rotate(-4deg) scale(1); }
+  50% { transform: translate3d(-44px, 24px, 0) rotate(3deg) scale(1.08); }
+  100% { transform: translate3d(28px, 12px, 0) rotate(-2deg) scale(0.96); }
+}
+
+@keyframes causticDriftB {
+  0% { transform: translate3d(0, 0, 0) rotate(2deg) scale(1); }
+  50% { transform: translate3d(38px, -22px, 0) rotate(-3deg) scale(1.06); }
+  100% { transform: translate3d(-24px, -10px, 0) rotate(4deg) scale(0.98); }
+}
+
+@keyframes moteRise {
+  0% { transform: translate3d(0, 18px, 0) rotate(0deg); opacity: 0; }
+  18% { opacity: 0.34; }
+  75% { opacity: 0.22; }
+  100% { transform: translate3d(18px, -140px, 0) rotate(48deg); opacity: 0; }
+}
+
+/* Pointer-Tracking Porcelain Caustic Card */
+.caustic-specimen-card {
+  position: relative;
+  overflow: hidden;
+  --mx: 50%;
+  --my: 20%;
+}
+
+.caustic-sheen-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    280px circle at var(--mx) var(--my),
+    color-mix(in srgb, var(--c-signal-glow) 18%, transparent),
+    transparent 68%
+  );
+  transition: opacity 280ms ease;
+  z-index: 1;
+}
+
+.caustic-specimen-card:hover .caustic-sheen-layer {
+  opacity: 1;
+}
+
+/* Vellum Strata Top Calligraphy Hairline */
+.strata-reveal-box {
+  position: relative;
+}
+
+.strata-ink-hairline {
+  position: absolute;
+  top: 0;
+  left: 14px;
+  right: 14px;
+  height: 1.5px;
+  transform-origin: left center;
+  background: linear-gradient(90deg, var(--c-signal), var(--c-signal-glow) 55%, transparent);
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Living Liquid-Jade Capillary Progress Vein */
+.liquid-progress-vein {
+  position: relative;
+  width: 100%;
+  height: 2.5px;
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--line) 85%, transparent);
+  overflow: visible;
+}
+
+.liquid-progress-fill {
+  position: relative;
+  height: 100%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--c-signal) 0%, var(--c-signal-glow) 100%);
+}
+
+.liquid-progress-bead {
+  position: absolute;
+  right: -3px;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  transform: translateY(-50%);
+  background: var(--c-signal-glow);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--c-signal-glow) 80%, transparent);
+  animation: beadPulse 2s ease-in-out infinite;
+}
+
+@keyframes beadPulse {
+  0%, 100% { transform: translateY(-50%) scale(0.9); opacity: 0.78; }
+  50% { transform: translateY(-50%) scale(1.3); opacity: 1; }
+}
+
+/* Living Vessel Internal Liquid Sway, Frond Drift & Rising Micro-Bubbles */
+.vessel-frond-sway {
+  transform-origin: 42px 74px;
+  animation: vesselFrondDrift 6.5s ease-in-out infinite alternate;
+}
+
+.vessel-meniscus-breathe {
+  transform-origin: 46px 40px;
+  animation: vesselMeniscusBreathe 4.8s ease-in-out infinite;
+}
+
+.vessel-micro-bubble {
+  animation: vesselBubbleRise 4.2s ease-in-out infinite;
+}
+
+.vessel-micro-bubble.b-2 {
+  animation-delay: 1.8s;
+  animation-duration: 5.1s;
+}
+
+@keyframes vesselFrondDrift {
+  0% { transform: rotate(-1.6deg) skewX(-0.8deg); }
+  100% { transform: rotate(1.8deg) skewX(0.9deg); }
+}
+
+@keyframes vesselMeniscusBreathe {
+  0%, 100% { transform: translateY(0px) scaleX(1); }
+  50% { transform: translateY(-1.2px) scaleX(1.015); }
+}
+
+@keyframes vesselBubbleRise {
+  0% { transform: translateY(8px) scale(0.6); opacity: 0; }
+  30% { opacity: 0.65; }
+  85% { opacity: 0.4; }
+  100% { transform: translateY(-16px) scale(1.05); opacity: 0; }
+}
+
+/* Evolutionary Stage Unlock Shimmer */
+.liquid-horizon-step:not(.is-locked) .liquid-horizon-num {
+  transition: transform 280ms var(--ios-spring), background 240ms ease, box-shadow 240ms ease;
+}
+
+.liquid-horizon-step.is-active .liquid-horizon-num {
+  box-shadow: 0 0 0 3px var(--c-signal-soft);
+}
+
+.specimen-slip {
+  transition: transform 180ms var(--ios-spring), border-color 160ms ease, background 160ms ease, box-shadow 180ms ease;
+}
+
+.specimen-slip:hover {
+  transform: translateY(-1.5px);
+}
+
+.specimen-slip:active {
+  transform: translateY(0px) scale(0.975);
+}
+
 .pavilion-art-column {
   position: relative;
   min-height: 580px;

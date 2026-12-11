@@ -3,12 +3,8 @@ services:
     name: palimpsest-studio
     runtime: docker
     dockerfilePath: ./Dockerfile
-    plan: starter
+    plan: free
     healthCheckPath: /api/health
-    disk:
-      name: palimpsest-data
-      mountPath: /data
-      sizeGB: 10
     envVars:
       - key: NODE_ENV
         value: production
@@ -17,7 +13,7 @@ services:
       - key: PORT
         value: 3000
       - key: PALIMPSEST_DB
-        value: /data/palimpsest.sqlite
+        value: /tmp/palimpsest.sqlite
       - key: PALIMPSEST_SESSION_SECRET
         generateValue: true
       - key: PALIMPSEST_KEY_ENCRYPTION_SECRET

@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowLeft, ArrowRight, Check, Lock } from 'lucide-react';
+import { LiquidProgressVein, PALIMPSEST_EASE } from './PalimpsestMotionEngine';
 
 export const LIQUID_SPRING = {
   type: 'spring',
@@ -20,10 +21,10 @@ export function LiquidChamberStage({ stageKey, children, className = '' }) {
       <motion.div
         key={stageKey}
         className={`liquid-chamber-stage ${className}`.trim()}
-        initial={{ opacity: 0, y: 8 }}
-        animate={{ opacity: 1, y: 0 }}
-        exit={{ opacity: 0, y: -6 }}
-        transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+        initial={{ opacity: 0, y: 12, scale: 0.992, filter: 'blur(2px)' }}
+        animate={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
+        exit={{ opacity: 0, y: -8, scale: 0.994, filter: 'blur(2px)' }}
+        transition={{ duration: 0.32, ease: PALIMPSEST_EASE }}
       >
         {children}
       </motion.div>
@@ -51,7 +52,14 @@ export function LiquidHorizonNav({
     return idx <= firstIncompleteIdx;
   };
 
+  const doneCount = steps.filter((s) => s.done).length;
+  const activeIndex = Math.max(0, steps.findIndex((s) => s.id === activeId));
+  const veinProgress = steps.length > 0
+    ? Math.max(Math.round(((activeIndex + 0.5) / steps.length) * 100), Math.round((doneCount / steps.length) * 100))
+    : 0;
+
   return (
+    <div className="stack" style={{ gap: 6 }}>
     <div className="liquid-horizon-shell">
       <div className="liquid-horizon-track" role="tablist" aria-label="Workflow stages">
         {steps.map((st, idx) => {
@@ -111,6 +119,8 @@ export function LiquidHorizonNav({
       </div>
 
       {rightSlot && <div className="liquid-horizon-right">{rightSlot}</div>}
+    </div>
+    <LiquidProgressVein progress={veinProgress} />
     </div>
   );
 }

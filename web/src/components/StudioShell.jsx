@@ -14,6 +14,7 @@ import CommandPalette from './CommandPalette';
 import AtelierCopilot from './AtelierCopilot';
 import { IosStage, IOS_SPRING } from './MotionPrimitives';
 import { DivisionTabs, ToolButton, BrandLockup } from './DesignSystem';
+import { PalimpsestAmbientStrata } from './PalimpsestMotionEngine';
 
 function SidebarLink({ to, end = false, icon: Icon, label, badge, forceActive = false }) {
   const location = useLocation();
@@ -203,6 +204,7 @@ export default function StudioShell({ children, focusMode = false, wideStage = f
       className={`studio-shell ${sidebarCollapsed ? 'collapsed' : ''} ${focusMode ? 'focus-mode' : ''} ${mobileOpen ? 'mobile-open' : ''}`}
       data-arena={activeArenaKey || undefined}
     >
+      <PalimpsestAmbientStrata subtle />
       <div className="mobile-backdrop" onClick={() => setMobileOpen(false)} aria-hidden="true" />
 
       <aside className="studio-sidebar" aria-label="Workspace navigation">

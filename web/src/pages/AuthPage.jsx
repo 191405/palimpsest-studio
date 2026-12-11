@@ -1,11 +1,13 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { motion } from 'framer-motion';
 import { Eye, EyeOff, Sun, Moon, ArrowRight } from 'lucide-react';
 import { api } from '../api';
 import { useStudio } from '../context/StudioContext';
 import { SpringSegBar } from '../components/MotionPrimitives';
 import { BrandLockup } from '../components/DesignSystem';
 import { PalimpsestHeroVesselCanvas, PalimpsestMiniVessel } from '../components/PalimpsestVesselArt';
+import { PalimpsestAmbientStrata, CausticSpecimenCard, StrataReveal, MENISCUS_SPRING } from '../components/PalimpsestMotionEngine';
 
 const STUDIO_VESSELS = [
   {
@@ -72,7 +74,13 @@ export default function AuthPage({ defaultMode = 'login' }) {
 
   return (
     <div className="pavilion-sanctuary-screen">
-      <main className="pavilion-auth-card">
+      <PalimpsestAmbientStrata subtle={false} />
+      <motion.main
+        className="pavilion-auth-card"
+        initial={{ opacity: 0, y: 16, scale: 0.988 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        transition={{ duration: 0.55, ease: [0.19, 1, 0.22, 1] }}
+      >
         {/* Left Branded Sculptural Vessel Stage */}
         <section className="pavilion-art-column">
           <div style={{ position: 'relative', zIndex: 3, padding: '26px 28px 0' }}>
@@ -105,16 +113,17 @@ export default function AuthPage({ defaultMode = 'login' }) {
             </p>
           </div>
 
-          <div
-            className="stack"
-            style={{
-              gap: 13,
-              padding: '18px 20px',
-              borderRadius: 'var(--radius-xl)',
-              background: 'var(--surface-elevated)',
-              border: '1px solid var(--line)'
-            }}
-          >
+          <StrataReveal delay={0.08} hairline>
+            <CausticSpecimenCard
+              className="stack"
+              style={{
+                gap: 13,
+                padding: '18px 20px',
+                borderRadius: 'var(--radius-xl)',
+                background: 'var(--surface-elevated)',
+                border: '1px solid var(--line)'
+              }}
+            >
             {!isFirstSetup && (
               <SpringSegBar
                 id="auth-mode"
@@ -221,7 +230,8 @@ export default function AuthPage({ defaultMode = 'login' }) {
                 </button>
               </div>
             </form>
-          </div>
+            </CausticSpecimenCard>
+          </StrataReveal>
 
           {/* Interactive 3-Vessel Branded Studio Pillars */}
           <div className="stack" style={{ gap: 10 }}>
@@ -249,7 +259,13 @@ export default function AuthPage({ defaultMode = 'login' }) {
                       </div>
                       <span className="vessel-specimen-sub">{v.sub}</span>
                     </div>
-                    {active && <span className="vessel-active-meniscus" />}
+                    {active && (
+                      <motion.span
+                        layoutId="auth-vessel-meniscus"
+                        transition={MENISCUS_SPRING}
+                        className="vessel-active-meniscus"
+                      />
+                    )}
                   </button>
                 );
               })}
@@ -270,7 +286,7 @@ export default function AuthPage({ defaultMode = 'login' }) {
             </div>
           </div>
         </section>
-      </main>
+      </motion.main>
     </div>
   );
 }

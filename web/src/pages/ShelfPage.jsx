@@ -1,5 +1,6 @@
 import React, { useEffect, useState, useMemo } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { motion } from 'framer-motion';
 import {
   Plus, ArrowRight, RotateCcw, Trash2, X, BookMarked, HelpCircle, Search, Edit3, Check, Layers, BookOpen
 } from 'lucide-react';
@@ -12,6 +13,7 @@ import { LiquidHorizonNav, LiquidChamberStage } from '../components/BotanicalMot
 import { PalimpsestHeroVesselCanvas, PalimpsestMiniVessel } from '../components/PalimpsestVesselArt';
 import { normalizeUnitSingular } from '../components/StoryNovelSetupBuilder';
 import AnimatedSuggestionInput from '../components/AnimatedSuggestionInput';
+import { CausticSpecimenCard, StrataReveal, MENISCUS_SPRING } from '../components/PalimpsestMotionEngine';
 
 const SHELF_SEARCH_SUGGESTIONS = [
   'Filter by title, subtitle, or genre…',
@@ -215,7 +217,8 @@ export default function ShelfPage() {
               <div className="stack" style={{ gap: 20 }}>
                 {/* Featured Active Manuscript Vessel Spread */}
                 {primary && (
-                  <section className="pavilion-hero-spread">
+                  <StrataReveal hairline>
+                  <CausticSpecimenCard as="section" className="pavilion-hero-spread">
                     <div
                       className="pavilion-hero-art"
                       style={{
@@ -376,7 +379,8 @@ export default function ShelfPage() {
                         </>
                       )}
                     </div>
-                  </section>
+                  </CausticSpecimenCard>
+                  </StrataReveal>
                 )}
 
                 {/* Vessel Collection Grid across All User Books */}
@@ -420,7 +424,13 @@ export default function ShelfPage() {
                                 : `${pr.chapter_count || 1} ${uLbl.toLowerCase()}(s)`}
                             </span>
                           </div>
-                          {active && <span className="vessel-active-meniscus" />}
+                          {active && (
+                            <motion.span
+                              layoutId="shelf-vessel-meniscus"
+                              transition={MENISCUS_SPRING}
+                              className="vessel-active-meniscus"
+                            />
+                          )}
                         </button>
                       );
                     })}
