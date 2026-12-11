@@ -1,0 +1,16 @@
+{
+  "name": "palimpsest-mpa",
+  "version": "0.2.0",
+  "private": true,
+  "description": "PALIMPSEST provenance-aware authoring workspace: server-rendered multi-page app with an append-only canonical ledger, bitemporal facts, rule validation, durable runs and projections.",
+  "license": "UNLICENSED",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "build:web": "npm --prefix web run build",
+    "dev:web": "npm --prefix web run dev",
+    "seed": "node server.js --reset-only",
+    "test": "node --test test/"
+  }
+}
