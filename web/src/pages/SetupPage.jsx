@@ -438,7 +438,7 @@ export default function SetupPage() {
             {domain !== 'curriculum' && <span className="arena-badge"><span className="arena-badge-dot" /> {lens.label} · {audience.split('(')[0].trim()}</span>}
           </div>
           <h1>Create a New Project</h1>
-          <p>Configure any book, novel, non-fiction volume, essay collection, or course — every section label and category is editable.</p>
+          <p>Configure any book, novel, non-fiction volume, essay collection, or course, every section label and category is editable.</p>
         </div>
         <div className="actions">
           <SpringSegBar
@@ -611,12 +611,12 @@ export default function SetupPage() {
                 </div>
               )}
 
-              {/* Progressive AI Idea Drawer — Collapsed by Default */}
+              {/* Progressive AI Idea Drawer, Collapsed by Default */}
               <DisclosureSection
                 variant="subtle"
                 icon={Command}
                 title="Generate from a rough idea"
-                summary={seed ? `Idea: "${seed.slice(0, 48)}${seed.length > 48 ? '…' : ''}"` : 'Optional — describe any premise and let AI draft your title & starter rules'}
+                summary={seed ? `Idea: "${seed.slice(0, 48)}${seed.length > 48 ? '…' : ''}"` : 'Optional, describe any premise and let AI draft your title & starter rules'}
                 open={ideaPromptOpen}
                 onToggle={setIdeaPromptOpen}
               >
@@ -652,7 +652,7 @@ export default function SetupPage() {
                 )}
               </DisclosureSection>
 
-              {/* Optional Spending Cap — Collapsed by Default */}
+              {/* Optional Spending Cap, Collapsed by Default */}
               <DisclosureSection
                 variant="flat"
                 title="AI Spending Cap"
@@ -829,7 +829,7 @@ export default function SetupPage() {
                 <div className="mini">Enforced automatically on every Story Check and chapter draft.</div>
               </div>
 
-              {/* On-Demand Custom Rules — Clean until user asks to add or browse */}
+              {/* On-Demand Custom Rules, Clean until user asks to add or browse */}
               <div className="row" style={{ flexWrap: 'wrap', padding: '10px 12px', borderRadius: 'var(--radius-md)', background: 'var(--well)', border: '1px solid var(--line)' }}>
                 <div>
                   <strong style={{ fontSize: 12.75 }}>Custom Rules ({rules.length})</strong>
@@ -977,7 +977,7 @@ export default function SetupPage() {
             }
           >
             <p className="mini" style={{ margin: 0 }}>
-              Load a curated sample title, subtitle, and genre-matched continuity rule — or select a specific genre below.
+              Load a curated sample title, subtitle, and genre-matched continuity rule, or select a specific genre below.
             </p>
 
             {rolledGenreLabel && (

@@ -11,7 +11,7 @@ const INVARIANTS = [
   ['I2 · No Implicit Canon', 'Draft saves, span rewrites, and AI generations never alter canonical history on their own.'],
   ['I3 · Artifact Binding', 'Validation reports, change sets, and approvals bind to exact SHA-256 content hashes and revisions.'],
   ['I4 · Idempotent Commits', 'Canonical commits require an Idempotency-Key so retries never create duplicate revisions.'],
-  ['I5 · Optimistic Concurrency', 'Stale drafts return HTTP 412 and stale commits return HTTP 409 — nothing is silently overwritten.'],
+  ['I5 · Optimistic Concurrency', 'Stale drafts return HTTP 412 and stale commits return HTTP 409, nothing is silently overwritten.'],
   ['I6 · Atomic Authority', 'Commit header, domain events, fact reducer updates, audit record, and outbox write in one SQLite transaction.'],
   ['I7 · Honest Uncertainty', 'Any BLOCKING FAIL prevents approval until the prose is revised and re-validated.'],
   ['I8 · Recoverable Projections', 'Search (FTS5) and timeline views track independent checkpoints and can be shadow-replayed anytime.'],

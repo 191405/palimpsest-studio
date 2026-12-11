@@ -476,7 +476,7 @@ export default function ArchitectPage() {
                       Previous Chapter Continuity · Chapter {prevBridge.prevPosition}: “{prevBridge.prevTitle}”
                     </div>
                     <div className="mini">
-                      Detailed summary of what happened in Chapter {prevBridge.prevPosition} — carried directly into Chapter {chapter?.story_position}'s context contract.
+                      Detailed summary of what happened in Chapter {prevBridge.prevPosition}, carried directly into Chapter {chapter?.story_position}'s context contract.
                     </div>
                   </div>
                   <button
@@ -627,7 +627,7 @@ export default function ArchitectPage() {
             <SectionHeader
               eyebrow={`${unitLabel} ${chapter?.story_position || 1} Entries`}
               title={`Entries Appearing in ${unitLabel} ${chapter?.story_position || 1}`}
-              description={`Add any entry using your own categories — new entries are automatically registered in ${indexLabel}.`}
+              description={`Add any entry using your own categories, new entries are automatically registered in ${indexLabel}.`}
               actions={
                 stage === 'elements' && (
                   <button

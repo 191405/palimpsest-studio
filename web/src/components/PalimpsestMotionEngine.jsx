@@ -18,7 +18,7 @@ export const MENISCUS_SPRING = {
 
 /**
  * Architectural Folio Marginalia Ruler:
- * Crisp 1px engraved millimeter ticks along the outer folio margin — zero blurred blobs.
+ * Crisp 1px engraved millimeter ticks along the outer folio margin, zero blurred blobs.
  */
 export function PalimpsestAmbientStrata({ subtle = true }) {
   return (

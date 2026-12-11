@@ -101,10 +101,19 @@ export default function AiModelsModal() {
             <div className="eyebrow" style={{ margin: 0 }}>AI setup</div>
             <h2 style={{ margin: '3px 0 0', fontFamily: 'var(--serif)', fontSize: 21 }}>AI Models &amp; Connection</h2>
             <p className="mini" style={{ margin: '2px 0 0' }}>
-              Bring your own API key (encrypted per-user with AES-256-GCM) for free online 27B–70B models, Gemini, OpenAI, or local Ollama.
+              Use your own key. Keys are encrypted and only used for your account.
             </p>
           </div>
           <button type="button" className="btn btn-sm btn-ghost" onClick={() => setAiModalOpen(false)}><X size={15} /></button>
+        </div>
+
+        <div className="param-group" style={{ marginBottom: 14 }}>
+          <div className="eyebrow" style={{ margin: '0 0 6px' }}>Start free in 3 steps</div>
+          <ol className="mini" style={{ margin: 0, paddingLeft: 18, lineHeight: 1.75 }}>
+            <li>Get a free key: <a href="https://console.groq.com/keys" target="_blank" rel="noreferrer"><u>Groq</u></a>, <a href="https://aistudio.google.com/apikey" target="_blank" rel="noreferrer"><u>Google AI Studio</u></a> or <a href="https://openrouter.ai/keys" target="_blank" rel="noreferrer"><u>OpenRouter</u></a>.</li>
+            <li>Tap a preset below, then paste the key into the matching box further down.</li>
+            <li>Press Save. The model name in the top bar changes when it is connected.</li>
+          </ol>
         </div>
 
         <div className="param-group" style={{ marginBottom: 14 }}>
@@ -123,7 +132,7 @@ export default function AiModelsModal() {
                 className="btn btn-xs btn-subtle"
                 onClick={() => {
                   setCloudModels((prev) => ({ ...prev, [p.providerId]: p.model }));
-                  notify(`Selected ${p.model} — enter your ${p.providerId.toUpperCase()} API key below and Save.`);
+                  notify(`Selected ${p.model}, enter your ${p.providerId.toUpperCase()} API key below and Save.`);
                 }}
               >
                 {p.label}
@@ -192,7 +201,7 @@ export default function AiModelsModal() {
                         type="password"
                         value={cloudKeys[p.id] || ''}
                         onChange={(e) => setCloudKeys((prev) => ({ ...prev, [p.id]: e.target.value }))}
-                        placeholder={p.maskedKey ? `Configured (${p.maskedKey}) — enter to replace` : p.placeholder}
+                        placeholder={p.maskedKey ? `Configured (${p.maskedKey}), enter to replace` : p.placeholder}
                       />
                     </div>
                     <div className="field">

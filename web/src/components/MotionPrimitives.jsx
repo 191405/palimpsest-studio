@@ -121,7 +121,7 @@ export function GenerativeComposer({
 
   const rotatingList = React.useMemo(() => {
     if (Array.isArray(placeholders) && placeholders.length > 0) return placeholders;
-    const fromPresets = (presets || []).map(([lbl, pSeed]) => `Try "${lbl}" — ${pSeed}`).slice(0, 6);
+    const fromPresets = (presets || []).map(([lbl, pSeed]) => `Try "${lbl}", ${pSeed}`).slice(0, 6);
     return [placeholder, ...fromPresets].filter(Boolean);
   }, [placeholder, placeholders, presets]);
 

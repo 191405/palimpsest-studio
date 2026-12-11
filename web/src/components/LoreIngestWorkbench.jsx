@@ -303,7 +303,7 @@ export default function LoreIngestWorkbench({
         </div>
 
         <p className="mini" style={{ margin: 0 }}>
-          Drop in anything you wrote externally — a rough idea, full world lore, character bios, chapter outline, or raw prose. The engine extracts every character, tiny object, sub-location, rule, per-chapter cast, and pre-planned next event into editable hybrid sections.
+          Drop in anything you wrote externally, a rough idea, full world lore, character bios, chapter outline, or raw prose. The engine extracts every character, tiny object, sub-location, rule, per-chapter cast, and pre-planned next event into editable hybrid sections.
         </p>
 
         <div className="actions" style={{ gap: 6, flexWrap: 'wrap' }}>
@@ -494,7 +494,7 @@ export default function LoreIngestWorkbench({
               </div>
 
               {(breakdown.characters || []).length === 0 ? (
-                <p className="mini">No named characters detected yet — click Add Character to define your cast.</p>
+                <p className="mini">No named characters detected yet, click Add Character to define your cast.</p>
               ) : (
                 <div className="stack" style={{ gap: 8 }}>
                   {breakdown.characters.map((ch, idx) => (

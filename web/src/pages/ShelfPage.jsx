@@ -164,7 +164,7 @@ export default function ShelfPage() {
         <div>
           <div className="eyebrow">Writing Studio · {user?.name || 'Author'}</div>
           <h1>Manuscript Archive</h1>
-          <p>Novels, serials, biographies, essays, and courses — each preserved in its own living continuity vessel.</p>
+          <p>Every book you are writing, in one place.</p>
         </div>
         <div className="actions">
           <Link to="/guide" className="btn btn-sm btn-subtle"><HelpCircle size={13} /> Studio Guide</Link>
@@ -186,7 +186,7 @@ export default function ShelfPage() {
                 Begin Your First Book
               </h2>
               <p className="mini" style={{ margin: 0, fontSize: 13.5, lineHeight: 1.75, maxWidth: 520 }}>
-                Configure your point of view, custom unit labels, character roster (roles, biology, and initial impressions), opening beats, and standing continuity rules inside a serene writing studio.
+                Name your book, pick a point of view, list the people and places in it, and sketch the first chapter. You can change any of it later.
               </p>
             </div>
             <div className="actions" style={{ gap: 10 }}>
@@ -353,7 +353,7 @@ export default function ShelfPage() {
                               </p>
                             ) : (
                               <p className="mini" style={{ margin: '10px 0 0', lineHeight: 1.65 }}>
-                                Ready at the manuscript desk — manage characters, roles, biology, and {primaryUnit.toLowerCase()} beats inside {primaryIndex}.
+                                Nothing written yet. Open it to start your first {primaryUnit.toLowerCase()}.
                               </p>
                             )}
                           </div>

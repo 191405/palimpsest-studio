@@ -300,7 +300,7 @@ export default function AtelierCopilot({ activeProjectId = '' }) {
 
                     {result.scope === 'gate_repair' && (
                       <div className="mini" style={{ color: 'var(--ink)' }}>
-                        <strong>Verdict: {result.status}</strong> — {result.summary}
+                        <strong>Verdict: {result.status}</strong>, {result.summary}
                       </div>
                     )}
 

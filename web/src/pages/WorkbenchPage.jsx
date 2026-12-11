@@ -22,7 +22,7 @@ const CHAPTER_TEMPLATES = {
   mystery: ['Mystery Questioning', `[Investigator Name] set the folder beside the desk lamp and slid [Exhibit / Tiny Clue] across the table toward [Suspect Name].\n\n"Your alibi places you at the station at nine," [Investigator Name] said. "Yet this ticket was stamped at eight-forty."`],
   fantasy: ['Fantasy Oath & Relic', `Wind off the high pass rattled the iron shutters of [Keep / Hall].\n\n[Character Name] rested one hand upon the [Relic / Charter], feeling the weight of an oath older than the border stones.`],
   scifi: ['Sci-Fi Bridge', `Amber telemetry pulsed across the console as [Compartment / Airlock] registered a sudden pressure shift.\n\n[Commander Name] checked the six-minute light-delay clock before locking in the burn.`],
-  childrens: ["Children's Adventure", `Sunlight slanted through the rafters of [Treehouse / Attic] onto the open map.\n\n[Young Hero] reached into their pocket for the [Pocket Treasure] and grinned at [Best Friend]. "Look at the third mark — it moves when we whistle!"`],
+  childrens: ["Children's Adventure", `Sunlight slanted through the rafters of [Treehouse / Attic] onto the open map.\n\n[Young Hero] reached into their pocket for the [Pocket Treasure] and grinned at [Best Friend]. "Look at the third mark, it moves when we whistle!"`],
   cultivation: ['Cultivation Trial', `Mist curled around the stone steps of [Peak / Courtyard] as [Cultivator Name] steadied their breath, testing the faint resonance inside the [Spirit Treasure].`]
 };
 
@@ -934,7 +934,7 @@ export default function WorkbenchPage() {
                   </div>
                   <div className="actions" style={{ gap: 4 }}>
                     {(radar[key] || []).length === 0 ? (
-                      <span className="mini">—</span>
+                      <span className="mini">, </span>
                     ) : (radar[key] || []).map((it) => (
                       <span key={it.name} className={`pill ${it.tracked ? 'pill-sage' : ''}`}>
                         {it.tracked ? <Link to={`/p/${pid}/entity/${it.entityId}`} style={{ textDecoration: 'underline' }}>{it.name}</Link> : <span>{it.name}</span>}

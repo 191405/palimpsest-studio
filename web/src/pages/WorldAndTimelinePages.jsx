@@ -463,7 +463,7 @@ export function LorePage() {
               </button>
             </h1>
           )}
-          <p>Organize every person, place, object, concept, or source — add or rename categories anytime to match your book.</p>
+          <p>Organize every person, place, object, concept, or source, add or rename categories anytime to match your book.</p>
         </div>
         <div className="actions">
           <button type="button" className="btn btn-secondary" onClick={() => setActiveSec(activeSec === 'import' ? 'registry' : 'import')}>
@@ -611,7 +611,7 @@ export function LorePage() {
                 {filtered.length === 0 ? (
                   <div className="card" style={{ gridColumn: '1 / -1' }}>
                     <p className="mini" style={{ margin: 0 }}>
-                      No entries match this filter yet. Add characters, items, tiny objects, or places on the right — or click <strong>Import External Lore</strong> above to extract them from a synopsis!
+                      No entries match this filter yet. Add characters, items, tiny objects, or places on the right, or click <strong>Import External Lore</strong> above to extract them from a synopsis!
                     </p>
                   </div>
                 ) : filtered.map((ent) => {
@@ -886,7 +886,7 @@ export function LorePage() {
                         <span className="pill">{rows.length}</span>
                       </div>
                       {rows.length === 0 ? (
-                        <span className="mini">None assigned yet — click any Bible entry below to bind it.</span>
+                        <span className="mini">None assigned yet, click any Bible entry below to bind it.</span>
                       ) : (
                         <div className="actions" style={{ gap: 6, flexWrap: 'wrap' }}>
                           {rows.map((r) => (

@@ -101,7 +101,7 @@ export function SyllabusPage() {
           <h1>{data.blueprint?.courseware_meta?.institution ? data.project.title : 'Course Plan'}</h1>
           <p>
             {data.blueprint?.courseware_meta?.faculty
-              ? `${data.blueprint.courseware_meta.faculty}${data.blueprint.courseware_meta.grading_policy ? ` — ${data.blueprint.courseware_meta.grading_policy}` : ''}`
+              ? `${data.blueprint.courseware_meta.faculty}${data.blueprint.courseware_meta.grading_policy ? `, ${data.blueprint.courseware_meta.grading_policy}` : ''}`
               : 'Organize lessons in order and link prerequisites so advanced topics unlock only after foundational units are ready.'}
           </p>
         </div>
@@ -309,7 +309,7 @@ export function LessonStudioPage() {
     try {
       const res = await api.post(`/api/p/${pid}/ai/ideate`, {
         scope: 'lesson_body',
-        seed: seedOverride || `${node.title} — ${objective}`,
+        seed: seedOverride || `${node.title}, ${objective}`,
         context: { node_id: node.id, title: node.title, objective, fast }
       });
       const text = res.fields?.lesson_body || `## 1. Concept Hook\nIntroduce ${node.title} through a concrete real-world problem.\n\n## 2. Guided Derivation\nObjective: ${objective}\n\n## 3. Mastery Check\nVerify understanding before advancing along the prerequisite DAG.`;
@@ -490,7 +490,7 @@ export function AssessmentPage() {
                 </div>
                 <strong style={{ fontSize: 15, fontFamily: 'var(--serif)' }}>{it.prompt}</strong>
                 <div className="mini" style={{ fontFamily: 'var(--mono)' }}>
-                  Expression: {it.expression || '—'} · Answer Key: <strong>{it.answer_key}</strong>
+                  Expression: {it.expression || ', '} · Answer Key: <strong>{it.answer_key}</strong>
                 </div>
                 {it.a11y_alt && <div className="mini">Screen-reader description: “{it.a11y_alt}”</div>}
                 <div className="row" style={{ paddingTop: 6, borderTop: '1px solid var(--line)' }}>

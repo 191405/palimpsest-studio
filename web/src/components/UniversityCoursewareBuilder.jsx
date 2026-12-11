@@ -21,8 +21,8 @@ const UNIVERSITY_TEMPLATES = [
     examPct: 70,
     rule: 'Keep asymptotic notation and data-structure invariants consistent; never invoke a structure before its prerequisite lecture week.',
     reading_list: [
-      'Cormen, Leiserson, Rivest & Stein — Introduction to Algorithms (CLRS)',
-      'Goodrich, Tamassia & Goldwasser — Data Structures and Algorithms'
+      'Cormen, Leiserson, Rivest & Stein, Introduction to Algorithms (CLRS)',
+      'Goodrich, Tamassia & Goldwasser, Data Structures and Algorithms'
     ],
     assessments: [
       { prompt: 'Compute the maximum number of nodes in a binary tree of height 4 (root at height 0).', expression: '2^5 - 1', answer_key: '31', a11y_alt: 'Maximum nodes in binary tree of height 4' },
@@ -77,8 +77,8 @@ const UNIVERSITY_TEMPLATES = [
     examPct: 60,
     rule: 'Enforce strict SI units and passive sign convention across every circuit derivation, lab sheet, and worked example.',
     reading_list: [
-      'Alexander & Sadiku — Fundamentals of Electric Circuits',
-      'Nilsson & Riedel — Electric Circuits'
+      'Alexander & Sadiku, Fundamentals of Electric Circuits',
+      'Nilsson & Riedel, Electric Circuits'
     ],
     assessments: [
       { prompt: 'Find the total equivalent resistance (Ohms) of two 12-Ohm resistors in parallel connected in series with a 4-Ohm resistor.', expression: '(12*12)/(12+12) + 4', answer_key: '10', a11y_alt: 'Series-parallel resistance calculation' }
@@ -132,8 +132,8 @@ const UNIVERSITY_TEMPLATES = [
     examPct: 70,
     rule: 'Cite binding Nigerian and Commonwealth case authorities accurately and distinguish ratio decidendi from obiter dicta.',
     reading_list: [
-      'Sagay — Nigerian Law of Contract',
-      'Treitel — The Law of Contract'
+      'Sagay, Nigerian Law of Contract',
+      'Treitel, The Law of Contract'
     ],
     assessments: [
       { prompt: 'In IRAC legal analysis, how many core structural stages are required (Issue, Rule, Application, Conclusion)?', expression: '4', answer_key: '4', a11y_alt: 'Number of IRAC analysis stages' }
@@ -187,8 +187,8 @@ const UNIVERSITY_TEMPLATES = [
     examPct: 60,
     rule: 'Use standard Terminologia Anatomica naming and connect every anatomical structure to its clinical nerve/vascular correlate.',
     reading_list: [
-      'Moore, Dalley & Agur — Clinically Oriented Anatomy',
-      'Snell — Clinical Anatomy by Regions'
+      'Moore, Dalley & Agur, Clinically Oriented Anatomy',
+      'Snell, Clinical Anatomy by Regions'
     ],
     assessments: [
       { prompt: 'How many spinal nerve roots contribute to the typical brachial plexus (C5 through T1)?', expression: '5', answer_key: '5', a11y_alt: 'Spinal roots of the brachial plexus' }
@@ -235,9 +235,9 @@ const UNIVERSITY_TEMPLATES = [
     examPct: 80,
     rule: 'Ground every claim in exact primary-text citations and engage strongest counter-arguments directly.',
     reading_list: [
-      'Hobbes — Leviathan (Cambridge Texts)',
-      'Locke — Two Treatises of Government',
-      'Fanon — The Wretched of the Earth'
+      'Hobbes, Leviathan (Cambridge Texts)',
+      'Locke, Two Treatises of Government',
+      'Fanon, The Wretched of the Earth'
     ],
     assessments: [
       { prompt: 'How many weekly tutorial essays constitute a full 8-week Oxford Michaelmas term sequence?', expression: '8', answer_key: '8', a11y_alt: 'Number of weekly tutorial essays' }
@@ -255,14 +255,14 @@ const UNIVERSITY_TEMPLATES = [
         objective: 'Assess Montesquieu and Mill on institutional checks and individual liberty.',
         key_terms: 'Separation of Powers, Harm Principle, Tyranny of the Majority',
         worked_example: 'Primary-source seminar comparison of Spirit of the Laws Book XI and On Liberty Ch. 1.',
-        reading: 'Montesquieu Book XI; Mill — On Liberty'
+        reading: 'Montesquieu Book XI; Mill, On Liberty'
       },
       {
         title: 'Week 3: Decolonization & Postcolonial Statehood',
         objective: 'Analyze anti-colonial constitutional thought across West Africa and the Caribbean.',
         key_terms: 'Self-Determination, Pan-Africanism, Postcolonial Constitutionalism',
         worked_example: 'Compare Nkrumah, Awolowo, and Fanon on federal vs unitary post-independence governance.',
-        reading: 'Awolowo — Path to Nigerian Freedom; Fanon Ch. 1'
+        reading: 'Awolowo, Path to Nigerian Freedom; Fanon Ch. 1'
       }
     ]
   },
@@ -284,8 +284,8 @@ const UNIVERSITY_TEMPLATES = [
     examPct: 35,
     rule: 'Maintain consistent matrix/vector dimensional notation and verify shape compatibility in every derivation.',
     reading_list: [
-      'Bishop — Pattern Recognition and Machine Learning',
-      'Goodfellow, Bengio & Courville — Deep Learning'
+      'Bishop, Pattern Recognition and Machine Learning',
+      'Goodfellow, Bengio & Courville, Deep Learning'
     ],
     assessments: [
       { prompt: 'For an input vector in R^4 and a hidden layer of 6 units with biases, how many total trainable parameters are in the layer?', expression: '4*6 + 6', answer_key: '30', a11y_alt: 'Trainable parameters in a dense layer' }
@@ -618,7 +618,7 @@ export default function UniversityCoursewareBuilder({ submitting, onCreateCourse
                 Select a University Template or Configure Any Institution
               </h2>
               <div className="mini">
-                Ready-to-edit academic structures for Nigerian universities (UI, OAU, UNILAG, ABU) and international institutions (Oxford, MIT) — every field is customizable.
+                Ready-to-edit academic structures for Nigerian universities (UI, OAU, UNILAG, ABU) and international institutions (Oxford, MIT), every field is customizable.
               </div>
             </div>
 
@@ -802,7 +802,7 @@ export default function UniversityCoursewareBuilder({ submitting, onCreateCourse
                 rows={3}
                 value={readingText}
                 onChange={(e) => setReadingText(e.target.value)}
-                placeholder="Author — Textbook Title (Edition)&#10;Secondary Reference or Statutory Source"
+                placeholder="Author, Textbook Title (Edition)&#10;Secondary Reference or Statutory Source"
               />
             </div>
 

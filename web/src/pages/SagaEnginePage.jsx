@@ -319,7 +319,7 @@ export default function SagaEnginePage() {
           <div className="eyebrow">Long-Horizon Continuity Architecture</div>
           <h1>Saga &amp; Serial Engine</h1>
           <p>
-            Adaptive multi-volume rules for Light Novels, Cultivation Web Serials, LitRPG, and Long-Form Books —
+            Adaptive multi-volume rules for Light Novels, Cultivation Web Serials, LitRPG, and Long-Form Books , 
             controlling power creep, Chekhov promises, dramatic irony, terminology drift, and phrase fatigue.
           </p>
         </div>
@@ -527,7 +527,7 @@ export default function SagaEnginePage() {
                 </div>
               ) : (
                 <div className="mini" style={{ marginTop: 10 }}>
-                  No volumes mapped yet — click <strong>Load {data.settings.profile.shortLabel} Pack</strong> above or add one below.
+                  No volumes mapped yet, click <strong>Load {data.settings.profile.shortLabel} Pack</strong> above or add one below.
                 </div>
               )}
 
@@ -773,7 +773,7 @@ export default function SagaEnginePage() {
             <SectionHeader
               eyebrow="Power Creep, Breakthrough Velocity & Authority"
               title="Progression Ladders & Character Milestones"
-              description="Enforces ordered realms, guild ranks, security clearances, or evidentiary chains — blocking skipped tiers and rushed breakthroughs."
+              description="Enforces ordered realms, guild ranks, security clearances, or evidentiary chains, blocking skipped tiers and rushed breakthroughs."
             />
 
             {(data.ladders || []).length === 0 ? (

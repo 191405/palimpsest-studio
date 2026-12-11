@@ -1,6 +1,7 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Routes, Route, Navigate } from 'react-router-dom';
 import { useStudio } from './context/StudioContext';
+import PalimpsestBootScreen from './components/PalimpsestBootScreen';
 import AuthPage from './pages/AuthPage';
 import ShelfPage from './pages/ShelfPage';
 import SetupPage from './pages/SetupPage';
@@ -21,21 +22,43 @@ import { WalkthroughPage, SystemGuidePage } from './pages/GuidePages';
 
 function Protected({ children }) {
   const { loading, authenticated } = useStudio();
-  if (loading) {
-    return (
-      <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'var(--serif)', fontSize: 18, color: 'var(--ink-muted)' }}>
-        Opening PALIMPSEST Continuity Studio…
-      </div>
-    );
-  }
+  if (loading) return null;
   if (!authenticated) return <Navigate to="/login" replace />;
   return children;
 }
 
+function useBootScreen(loading) {
+  const [phase, setPhase] = useState(() => {
+    try { return sessionStorage.getItem('palimpsest_booted') ? 'done' : 'show'; } catch { return 'show'; }
+  });
+  const [minElapsed, setMinElapsed] = useState(false);
+  useEffect(() => {
+    const t = setTimeout(() => setMinElapsed(true), phase === 'show' ? 1750 : 0);
+    return () => clearTimeout(t);
+  }, []);
+  useEffect(() => {
+    if (phase === 'show' && minElapsed && !loading) {
+      setPhase('exit');
+      const t = setTimeout(() => {
+        setPhase('done');
+        try { sessionStorage.setItem('palimpsest_booted', '1'); } catch { /* ignore */ }
+      }, 560);
+      return () => clearTimeout(t);
+    }
+    return undefined;
+  }, [phase, minElapsed, loading]);
+  return phase;
+}
+
 export default function App() {
-  const { authenticated } = useStudio();
+  const { authenticated, loading } = useStudio();
+  const bootPhase = useBootScreen(loading);
 
   return (
+    <>
+    {(bootPhase !== 'done' || loading) && (
+      <PalimpsestBootScreen exiting={bootPhase === 'exit'} />
+    )}
     <Routes>
       <Route path="/login" element={authenticated ? <Navigate to="/" replace /> : <AuthPage defaultMode="login" />} />
       <Route path="/register" element={authenticated ? <Navigate to="/" replace /> : <AuthPage defaultMode="register" />} />
@@ -83,5 +106,6 @@ export default function App() {
       <Route path="/p/:pid" element={<Protected><WorkbenchPage /></Protected>} />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
+    </>
   );
 }

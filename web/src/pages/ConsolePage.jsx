@@ -36,7 +36,7 @@ const OPENING_HOOKS = [
 
 const CLOSING_CADENCES = [
   'Quiet, undeniable physical revelation',
-  'Hard threshold cliffhanger — door unsealed',
+  'Hard threshold cliffhanger, door unsealed',
   'Unspoken realization that shifts allegiance',
   'Irreversible canonical cost paid on-page'
 ];
@@ -736,7 +736,7 @@ export default function ConsolePage() {
                     bp.conflict_engine ? `CONFLICT: ${bp.conflict_engine}` : null,
                     `SCENE ARC: ${scenePlan.arc_shape} (${scenePlan.value_shift})`,
                     `OPENING: ${scenePlan.opening_hook}  →  CLOSING: ${scenePlan.closing_cadence}`,
-                    scenePlan.pov_objective ? `POV GOAL: ${scenePlan.pov_objective}  |  OPPOSITION: ${scenePlan.opposition || '—'}` : null,
+                    scenePlan.pov_objective ? `POV GOAL: ${scenePlan.pov_objective}  |  OPPOSITION: ${scenePlan.opposition || ', '}` : null,
                     scenePlan.subtext_engine ? `SUBTEXT: ${scenePlan.subtext_engine}` : null,
                     scenePlan.anchored_entities.length ? `MUST-FEATURE: ${scenePlan.anchored_entities.join(', ')}` : null,
                     `SCENES (${selectedBeats.length}): ${selectedBeats.map((b) => `[${b.causality}] ${b.title}`).join(' -> ') || 'None'}`

@@ -13,29 +13,29 @@ const STUDIO_VESSELS = [
   {
     key: 'structure',
     code: '01',
-    title: 'Structure',
-    sub: 'Custom POV & Units',
+    title: 'Plan',
+    sub: 'Your book, your terms',
     fill: 0.56,
     variant: 'book',
-    note: 'Shape any novel, serial, biography, or non-fiction work with your own section labels and narrative POV.'
+    note: 'Call your sections chapters, episodes, lectures or anything else. Pick the point of view once.'
   },
   {
     key: 'reference',
     code: '02',
-    title: 'Reference',
-    sub: 'Cast, Roles & Biology',
+    title: 'Remember',
+    sub: 'People, places, things',
     fill: 0.74,
     variant: 'reference',
-    note: 'Track characters, chapter roles, biology, first impressions, locations, and custom categories in one living index.'
+    note: 'Who someone is, what they look like, what they know. Kept so chapter 300 still agrees with chapter 3.'
   },
   {
     key: 'manuscript',
     code: '03',
-    title: 'Manuscript',
-    sub: 'Continuity Prose',
+    title: 'Write',
+    sub: 'Draft and check',
     fill: 0.88,
     variant: 'manuscript',
-    note: 'Draft each section with automatic carry-over context and rule verification across long-form works.'
+    note: 'Write each chapter yourself or with a model. Mistakes against your own rules get flagged before you save.'
   }
 ];
 
@@ -83,7 +83,7 @@ export default function AuthPage({ defaultMode = 'login' }) {
       >
         {/* Left Branded Sculptural Vessel Stage */}
         <section className="pavilion-art-column">
-          <div style={{ position: 'relative', zIndex: 3, padding: '26px 28px 0' }}>
+          <div className="auth-brand-slot">
             <BrandLockup subtitle="WRITING STUDIO" size={26} />
           </div>
           <PalimpsestHeroVesselCanvas isDark={isDark} />
@@ -94,7 +94,7 @@ export default function AuthPage({ defaultMode = 'login' }) {
           <div>
             <div className="row" style={{ marginBottom: 10 }}>
               <span className="eyebrow" style={{ margin: 0 }}>
-                {isFirstSetup ? 'Initial Owner Setup' : 'Manuscript & Continuity Studio'}
+                {isFirstSetup ? 'First account' : 'Writing studio'}
               </span>
               <button
                 type="button"
@@ -109,7 +109,7 @@ export default function AuthPage({ defaultMode = 'login' }) {
 
             <h1 className="pavilion-display-title">PALIMPSEST</h1>
             <p className="pavilion-editorial-copy">
-              A custom-structured writing studio where every character, chapter role, and narrative thread stays aligned across your entire book.
+              A place to write long books without losing track of what already happened.
             </p>
           </div>
 
@@ -222,7 +222,7 @@ export default function AuthPage({ defaultMode = 'login' }) {
 
               <div className="row" style={{ paddingTop: 4 }}>
                 <span className="mini" style={{ fontSize: 11 }}>
-                  Private local manuscript archive
+                  Saved to your account
                 </span>
                 <button type="submit" className="btn btn-primary" disabled={busy}>
                   <span>{busy ? 'Opening…' : isReg ? 'Create Studio Account' : 'Enter Studio'}</span>

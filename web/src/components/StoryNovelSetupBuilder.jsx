@@ -78,7 +78,7 @@ const BOOK_ARCHETYPES = [
 const POV_PRESETS = [
   ['Close Third', 'Close Third Person (Single Character Lens)'],
   ['Multi-POV', 'Multiple POV (Alternating Characters)'],
-  ['First Person', 'First Person ("I" — Direct Narrator)'],
+  ['First Person', 'First Person ("I", Direct Narrator)'],
   ['First Person Retrospective', 'First Person Retrospective / Memoir'],
   ['Omniscient', 'Omniscient Third Person'],
   ['Second Person', 'Second Person ("You")'],
@@ -454,7 +454,7 @@ export default function StoryNovelSetupBuilder({
               <option value="pov">POV / Primary Lead in Opening {cleanUnit}</option>
               <option value="featured">On-Page / Active in Opening {cleanUnit}</option>
               <option value="mentioned">Mentioned / Foreshadowed Only</option>
-              <option value="future">Future Cast — Enters in a Later {cleanUnit}</option>
+              <option value="future">Future Cast, Enters in a Later {cleanUnit}</option>
               <option value="forbidden">Withheld from Opening {cleanUnit}</option>
             </select>
           </div>
@@ -755,7 +755,7 @@ export default function StoryNovelSetupBuilder({
                   Characters, Chapter Roles, Biology &amp; Tracked Elements
                 </h2>
                 <div className="mini">
-                  Add your lead, supporting characters, future cast members, settings, and key items — including each character’s chapter role, biology, and initial description/impression.
+                  Add your lead, supporting characters, future cast members, settings, and key items, including each character’s chapter role, biology, and initial description/impression.
                 </div>
               </div>
 

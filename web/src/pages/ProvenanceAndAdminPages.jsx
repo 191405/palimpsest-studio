@@ -152,11 +152,11 @@ function renderSegmentDetail(pkt, segName = '') {
   }
   if (/Book blueprint/i.test(segName)) {
     const bp = pkt.blueprint || {};
-    return `Genre: ${bp.genre || 'General'} | Audience: ${bp.audience || 'Adult'} | POV: ${bp.pov || 'Close Third'} | Tense: ${bp.tense || 'Past'}\nTone: ${bp.tone || '—'}\nPremise: ${bp.premise || '(Not set)'}${bp.banned_phrases ? `\nBanned phrases: ${bp.banned_phrases}` : ''}`;
+    return `Genre: ${bp.genre || 'General'} | Audience: ${bp.audience || 'Adult'} | POV: ${bp.pov || 'Close Third'} | Tense: ${bp.tense || 'Past'}\nTone: ${bp.tone || ', '}\nPremise: ${bp.premise || '(Not set)'}${bp.banned_phrases ? `\nBanned phrases: ${bp.banned_phrases}` : ''}`;
   }
   if (/beat sheet/i.test(segName)) {
     return (pkt.beats || []).length
-      ? pkt.beats.map((b) => `${b.seq}. ${b.title} (Tension ${b.target_tension}/10)${b.detail ? ` — ${b.detail}` : ''}`).join('\n')
+      ? pkt.beats.map((b) => `${b.seq}. ${b.title} (Tension ${b.target_tension}/10)${b.detail ? `, ${b.detail}` : ''}`).join('\n')
       : '(No beats planned for this chapter yet)';
   }
   if (/continuity rules/i.test(segName)) {
@@ -177,7 +177,7 @@ function renderSegmentDetail(pkt, segName = '') {
   if (/Preceding chapters/i.test(segName)) {
     return (pkt.priorChapters || []).length
       ? pkt.priorChapters.map((c) => `[Previous Ch ${c.story_position}: ${c.title}]\n${c.excerpt}`).join('\n\n')
-      : '(First chapter — no preceding chapters)';
+      : '(First chapter, no preceding chapters)';
   }
   if (/FTS5 retrieved/i.test(segName)) {
     return (pkt.retrieved || []).length
@@ -656,7 +656,7 @@ export function EconomicsPage() {
             ) : (data.entries || []).map((e) => (
               <tr key={e.id}>
                 <td><span className={`pill ${e.entry_kind === 'settlement' ? 'pill-sage' : 'pill-walnut'}`}>{e.entry_kind}</span></td>
-                <td className="mini" style={{ fontFamily: 'var(--mono)' }}>{e.run_id || '—'}</td>
+                <td className="mini" style={{ fontFamily: 'var(--mono)' }}>{e.run_id || ', '}</td>
                 <td>{e.tokens_in} / {e.tokens_out}</td>
                 <td style={{ fontFamily: 'var(--mono)' }}>{money(e.amount_micros)}</td>
                 <td className="mini">{fmtTime(e.created_at)}</td>
