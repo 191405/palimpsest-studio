@@ -21,10 +21,10 @@ export function LiquidChamberStage({ stageKey, children, className = '' }) {
       <motion.div
         key={stageKey}
         className={`liquid-chamber-stage ${className}`.trim()}
-        initial={{ opacity: 0, y: 12, scale: 0.992, filter: 'blur(2px)' }}
-        animate={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
-        exit={{ opacity: 0, y: -8, scale: 0.994, filter: 'blur(2px)' }}
-        transition={{ duration: 0.32, ease: PALIMPSEST_EASE }}
+        initial={{ opacity: 0, clipPath: 'inset(0% 0% 6% 0% round 14px)', y: 5 }}
+        animate={{ opacity: 1, clipPath: 'inset(0% 0% 0% 0% round 14px)', y: 0 }}
+        exit={{ opacity: 0, clipPath: 'inset(4% 0% 0% 0% round 14px)', y: -4 }}
+        transition={{ duration: 0.28, ease: PALIMPSEST_EASE }}
       >
         {children}
       </motion.div>
@@ -120,7 +120,10 @@ export function LiquidHorizonNav({
 
       {rightSlot && <div className="liquid-horizon-right">{rightSlot}</div>}
     </div>
-    <LiquidProgressVein progress={veinProgress} />
+    <LiquidProgressVein
+      progress={veinProgress}
+      stepText={`0${activeIndex + 1} / 0${Math.max(1, steps.length)}`}
+    />
     </div>
   );
 }

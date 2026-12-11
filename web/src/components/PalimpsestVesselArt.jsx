@@ -8,7 +8,7 @@ import React, { useEffect, useRef, useId } from 'react';
  */
 export function PalimpsestHeroVesselCanvas({ isDark = false, compact = false, className = '' }) {
   const canvasRef = useRef(null);
-  const pointerRef = useRef({ x: 0, y: 0, tx: 0, ty: 0 });
+  const pointerRef = useRef({ x: 0, y: 0, tx: 0, ty: 0, prevX: 0, sloshAngle: 0, sloshVel: 0, rippleAmp: 0 });
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -94,12 +94,20 @@ export function PalimpsestHeroVesselCanvas({ isDark = false, compact = false, cl
       ctx.clearRect(0, 0, w, h);
 
       const p = pointerRef.current;
-      p.x += (p.tx - p.x) * 0.06;
-      p.y += (p.ty - p.y) * 0.06;
+      const prevPx = p.x;
+      p.x += (p.tx - p.x) * 0.075;
+      p.y += (p.ty - p.y) * 0.075;
+
+      // Damped harmonic fluid slosh physics (Hooke's law + viscous damping inside blown glass)
+      const dxImpulse = (p.x - prevPx) * 0.55;
+      p.sloshVel += dxImpulse - p.sloshAngle * 0.065;
+      p.sloshVel *= 0.91;
+      p.sloshAngle = Math.max(-0.22, Math.min(0.22, p.sloshAngle + p.sloshVel));
+      p.rippleAmp *= 0.955;
 
       const t = reduced ? 0 : timeMs * 0.001;
-      const breath = Math.sin(t * 1.15) * 2.2;
-      const sway = Math.sin(t * 0.85) * 1.8 + p.x * 5;
+      const breath = Math.sin(t * 1.15) * 1.6;
+      const sway = Math.sin(t * 0.85) * 1.5 + p.x * 4.5 + p.sloshAngle * 14;
 
       // Ambient porcelain halo behind vessel
       const vx = w * (compact ? 0.56 : 0.62) + p.x * 6;
@@ -291,14 +299,19 @@ export function PalimpsestHeroVesselCanvas({ isDark = false, compact = false, cl
       ctx.fillStyle = coreGlow;
       ctx.fillRect(vx - bellyRx * 1.2, liqY, bellyRx * 2.4, baseY - liqY + vr * 0.2);
 
-      // Branded Palimpsest Manuscript Strata (whisper-fine horizontal time layers inside liquid)
+      // Branded Palimpsest Manuscript Strata (horizontal time layers tilting with fluid inertia)
       for (let s = 1; s <= 4; s += 1) {
         const sy = liqY + (baseY - liqY) * (s * 0.19);
-        ctx.strokeStyle = `rgba(236, 248, 170, ${0.16 - s * 0.025})`;
+        const strataTilt = p.sloshAngle * (1 - s * 0.18) * 0.45;
+        ctx.save();
+        ctx.translate(vx, sy);
+        ctx.rotate(strataTilt);
+        ctx.strokeStyle = `rgba(236, 248, 170, ${0.17 - s * 0.025})`;
         ctx.lineWidth = 1;
         ctx.beginPath();
-        ctx.ellipse(vx, sy, bellyRx * (0.94 - s * 0.05), mouthRy * 0.72, 0, 0, Math.PI);
+        ctx.ellipse(0, 0, bellyRx * (0.94 - s * 0.05), mouthRy * 0.72, 0, 0, Math.PI);
         ctx.stroke();
+        ctx.restore();
       }
 
       // Submerged Botanical-Quill Filaments rising from the vessel floor
@@ -374,7 +387,7 @@ export function PalimpsestHeroVesselCanvas({ isDark = false, compact = false, cl
       ctx.stroke();
       ctx.restore();
 
-      // Liquid Top Meniscus Surface Ellipse
+      // Liquid Top Meniscus Surface Ellipse with Damped Harmonic Tilt & Surface-Tension Ripple
       const liqRx = bellyRx * 0.915;
       const liqRy = mouthRy * 0.96;
       const meniscusGrad = ctx.createLinearGradient(vx - liqRx, liqY, vx + liqRx, liqY);
@@ -383,16 +396,31 @@ export function PalimpsestHeroVesselCanvas({ isDark = false, compact = false, cl
       meniscusGrad.addColorStop(0.75, '#9ab832');
       meniscusGrad.addColorStop(1, '#6f8b28');
 
+      ctx.save();
+      ctx.translate(vx, liqY);
+      ctx.rotate(p.sloshAngle * 0.55);
       ctx.fillStyle = meniscusGrad;
       ctx.beginPath();
-      ctx.ellipse(vx, liqY, liqRx, liqRy, 0, 0, Math.PI * 2);
+      ctx.ellipse(0, 0, liqRx, liqRy, 0, 0, Math.PI * 2);
       ctx.fill();
 
-      ctx.strokeStyle = 'rgba(245, 252, 196, 0.72)';
+      ctx.strokeStyle = 'rgba(245, 252, 196, 0.74)';
       ctx.lineWidth = 1.25;
       ctx.beginPath();
-      ctx.ellipse(vx, liqY, liqRx, liqRy, 0, 0, Math.PI * 2);
+      ctx.ellipse(0, 0, liqRx, liqRy, 0, 0, Math.PI * 2);
       ctx.stroke();
+
+      // Concentric capillary surface-tension ring when disturbed or clicked
+      const activeWave = Math.min(1, Math.abs(p.sloshAngle) * 3.5 + p.rippleAmp);
+      if (activeWave > 0.04) {
+        const ringPhase = (t * 1.8) % 1;
+        ctx.strokeStyle = `rgba(248, 255, 210, ${(1 - ringPhase) * 0.48 * activeWave})`;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, liqRx * (0.28 + ringPhase * 0.64), liqRy * (0.28 + ringPhase * 0.64), 0, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+      ctx.restore();
 
       // Outer Crystal Glass Wall Rim, Specular Left Highlight & Refractive Edge
       ctx.save();
@@ -485,11 +513,17 @@ export function PalimpsestHeroVesselCanvas({ isDark = false, compact = false, cl
     pointerRef.current.ty = 0;
   };
 
+  const handlePointerDown = () => {
+    pointerRef.current.sloshVel += (pointerRef.current.tx >= 0 ? 1 : -1) * 0.055;
+    pointerRef.current.rippleAmp = 0.95;
+  };
+
   return (
     <div
       className={`botanical-canvas-stage ${className}`.trim()}
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
+      onPointerDown={handlePointerDown}
       aria-hidden="true"
     >
       <canvas ref={canvasRef} className="botanical-pavilion-canvas" />

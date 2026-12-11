@@ -19,16 +19,16 @@ export const IOS_SHEET_SPRING = {
 };
 
 /**
- * Wraps any route stage in fluid iOS entrance & layout choreography.
+ * Wraps any route stage in a crisp Palimpsest clip-mask folio unveil (zero generic blur/bounce).
  */
 export function IosStage({ children, stageKey = 'stage', className = '' }) {
   return (
     <motion.div
       key={stageKey}
       className={className}
-      initial={{ opacity: 0, y: 7, scale: 0.997 }}
-      animate={{ opacity: 1, y: 0, scale: 1 }}
-      transition={{ duration: 0.24, ease: [0.32, 0.72, 0, 1] }}
+      initial={{ opacity: 0, clipPath: 'inset(0% 0% 4% 0%)', y: 4 }}
+      animate={{ opacity: 1, clipPath: 'inset(0% 0% 0% 0%)', y: 0 }}
+      transition={{ duration: 0.26, ease: [0.16, 1, 0.3, 1] }}
     >
       {children}
     </motion.div>

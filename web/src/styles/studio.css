@@ -197,6 +197,8 @@ html, body {
   margin: 0;
   padding: 0;
   min-height: 100vh;
+  max-width: 100%;
+  overflow-x: hidden;
   background: radial-gradient(1300px 840px at 48% 38%, var(--c-mist-top) 0%, var(--c-mist-mid) 58%, var(--c-mist-bot) 100%);
   background-attachment: fixed;
   color: var(--ink);
@@ -208,6 +210,10 @@ html, body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
+}
+
+img, svg, canvas, video {
+  max-width: 100%;
 }
 
 #root {
@@ -1549,106 +1555,133 @@ html[data-theme='dark'] .pavilion-auth-card {
 }
 
 /* ==========================================================================
-   PALIMPSEST Original Evolutionary Motion System
-   (Celadon Caustics, Vellum Strata, Capillary Meniscus & Living Vessels)
+   PALIMPSEST Bespoke Archival & Fluid-Vessel Motion System
+   (Folio Marginalia Rulers, Letterpress Registration Ticks, Vernier Caliper
+    Scale, Clip-Mask Parchment Unveil & Harmonic Vessel Meniscus Physics)
    ========================================================================== */
-.palimpsest-ambient-strata {
+.palimpsest-folio-ruler {
   position: fixed;
   inset: 0;
   pointer-events: none;
-  overflow: hidden;
   z-index: 0;
-}
-
-.caustic-ribbon {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(56px);
-  opacity: 0.24;
-  will-change: transform;
-}
-
-.palimpsest-ambient-strata.is-subtle .caustic-ribbon {
-  opacity: 0.14;
-}
-
-.caustic-ribbon.ribbon-1 {
-  width: 520px;
-  height: 220px;
-  top: -90px;
-  right: 12%;
-  background: radial-gradient(ellipse at center, color-mix(in srgb, var(--c-signal-glow) 62%, transparent), transparent 72%);
-  animation: causticDriftA 19s ease-in-out infinite alternate;
-}
-
-.caustic-ribbon.ribbon-2 {
-  width: 440px;
-  height: 200px;
-  bottom: -80px;
-  left: 8%;
-  background: radial-gradient(ellipse at center, color-mix(in srgb, var(--c-signal) 48%, transparent), transparent 72%);
-  animation: causticDriftB 24s ease-in-out infinite alternate;
-}
-
-.strata-mote {
-  position: absolute;
-  border-radius: 65% 35% 60% 40%;
-  background: var(--c-signal-glow);
-  opacity: 0;
-  will-change: transform, opacity;
-}
-
-.strata-mote.m-1 { width: 5px; height: 5px; left: 16%; bottom: 14%; animation: moteRise 14s ease-in-out 0s infinite; }
-.strata-mote.m-2 { width: 4px; height: 6px; left: 48%; bottom: 8%; animation: moteRise 18s ease-in-out 3.5s infinite; }
-.strata-mote.m-3 { width: 6px; height: 4px; left: 78%; bottom: 18%; animation: moteRise 16s ease-in-out 7s infinite; }
-.strata-mote.m-4 { width: 3.5px; height: 3.5px; left: 88%; bottom: 10%; animation: moteRise 20s ease-in-out 10s infinite; }
-
-@keyframes causticDriftA {
-  0% { transform: translate3d(0, 0, 0) rotate(-4deg) scale(1); }
-  50% { transform: translate3d(-44px, 24px, 0) rotate(3deg) scale(1.08); }
-  100% { transform: translate3d(28px, 12px, 0) rotate(-2deg) scale(0.96); }
-}
-
-@keyframes causticDriftB {
-  0% { transform: translate3d(0, 0, 0) rotate(2deg) scale(1); }
-  50% { transform: translate3d(38px, -22px, 0) rotate(-3deg) scale(1.06); }
-  100% { transform: translate3d(-24px, -10px, 0) rotate(4deg) scale(0.98); }
-}
-
-@keyframes moteRise {
-  0% { transform: translate3d(0, 18px, 0) rotate(0deg); opacity: 0; }
-  18% { opacity: 0.34; }
-  75% { opacity: 0.22; }
-  100% { transform: translate3d(18px, -140px, 0) rotate(48deg); opacity: 0; }
-}
-
-/* Pointer-Tracking Porcelain Caustic Card */
-.caustic-specimen-card {
-  position: relative;
   overflow: hidden;
-  --mx: 50%;
-  --my: 20%;
 }
 
-.caustic-sheen-layer {
+.folio-ruler-rail {
   position: absolute;
-  inset: 0;
+  top: 28px;
+  bottom: 28px;
+  width: 7px;
+  opacity: 0.34;
+  background-image:
+    repeating-linear-gradient(
+      to bottom,
+      var(--line-strong) 0px,
+      var(--line-strong) 1px,
+      transparent 1px,
+      transparent 8px
+    ),
+    repeating-linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--c-signal) 55%, var(--line-strong)) 0px,
+      color-mix(in srgb, var(--c-signal) 55%, var(--line-strong)) 1px,
+      transparent 1px,
+      transparent 40px
+    );
+  background-size: 4px 100%, 7px 100%;
+  background-repeat: no-repeat;
+}
+
+.palimpsest-folio-ruler.is-subtle .folio-ruler-rail {
+  opacity: 0.22;
+}
+
+.folio-ruler-rail.is-left {
+  left: 5px;
+  background-position: left top, left top;
+}
+
+.folio-ruler-rail.is-right {
+  right: 5px;
+  background-position: right top, right top;
+}
+
+/* Archival Letterpress Corner Registration Frame */
+.archival-registration-card {
+  position: relative;
+}
+
+.reg-corner {
+  position: absolute;
+  width: 8px;
+  height: 8px;
   pointer-events: none;
-  opacity: 0;
-  background: radial-gradient(
-    280px circle at var(--mx) var(--my),
-    color-mix(in srgb, var(--c-signal-glow) 18%, transparent),
-    transparent 68%
-  );
-  transition: opacity 280ms ease;
-  z-index: 1;
+  opacity: 0.38;
+  border-color: var(--ink-muted);
+  border-style: solid;
+  border-width: 0;
+  z-index: 3;
+  transition:
+    transform 240ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 200ms ease,
+    border-color 200ms ease;
 }
 
-.caustic-specimen-card:hover .caustic-sheen-layer {
-  opacity: 1;
+.reg-corner.reg-tl {
+  top: 8px;
+  left: 8px;
+  border-top-width: 1.25px;
+  border-left-width: 1.25px;
 }
 
-/* Vellum Strata Top Calligraphy Hairline */
+.reg-corner.reg-tr {
+  top: 8px;
+  right: 8px;
+  border-top-width: 1.25px;
+  border-right-width: 1.25px;
+}
+
+.reg-corner.reg-bl {
+  bottom: 8px;
+  left: 8px;
+  border-bottom-width: 1.25px;
+  border-left-width: 1.25px;
+}
+
+.reg-corner.reg-br {
+  bottom: 8px;
+  right: 8px;
+  border-bottom-width: 1.25px;
+  border-right-width: 1.25px;
+}
+
+.archival-registration-card:hover .reg-corner,
+.archival-registration-card:focus-within .reg-corner {
+  opacity: 0.95;
+  border-color: var(--c-signal);
+}
+
+.archival-registration-card:hover .reg-corner.reg-tl,
+.archival-registration-card:focus-within .reg-corner.reg-tl {
+  transform: translate(-2.5px, -2.5px);
+}
+
+.archival-registration-card:hover .reg-corner.reg-tr,
+.archival-registration-card:focus-within .reg-corner.reg-tr {
+  transform: translate(2.5px, -2.5px);
+}
+
+.archival-registration-card:hover .reg-corner.reg-bl,
+.archival-registration-card:focus-within .reg-corner.reg-bl {
+  transform: translate(-2.5px, 2.5px);
+}
+
+.archival-registration-card:hover .reg-corner.reg-br,
+.archival-registration-card:focus-within .reg-corner.reg-br {
+  transform: translate(2.5px, 2.5px);
+}
+
+/* Palimpsest Clip-Mask Folio Unveil & Sumi-Ink Hairline Rule */
 .strata-reveal-box {
   position: relative;
 }
@@ -1658,88 +1691,113 @@ html[data-theme='dark'] .pavilion-auth-card {
   top: 0;
   left: 14px;
   right: 14px;
-  height: 1.5px;
+  height: 1.25px;
   transform-origin: left center;
-  background: linear-gradient(90deg, var(--c-signal), var(--c-signal-glow) 55%, transparent);
+  background: linear-gradient(90deg, var(--c-signal) 0%, color-mix(in srgb, var(--c-signal) 42%, transparent) 72%, transparent 100%);
   pointer-events: none;
   z-index: 2;
 }
 
-/* Living Liquid-Jade Capillary Progress Vein */
-.liquid-progress-vein {
-  position: relative;
+/* Engraved Mechanical Vernier Caliper Folio Scale */
+.vernier-scale-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   width: 100%;
-  height: 2.5px;
-  border-radius: 99px;
-  background: color-mix(in srgb, var(--line) 85%, transparent);
-  overflow: visible;
+  padding: 2px 0;
 }
 
-.liquid-progress-fill {
+.vernier-scale-track {
   position: relative;
-  height: 100%;
-  border-radius: 99px;
-  background: linear-gradient(90deg, var(--c-signal) 0%, var(--c-signal-glow) 100%);
+  flex: 1;
+  height: 7px;
+  border-bottom: 1px solid var(--line-strong);
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--line-strong) 0px,
+    var(--line-strong) 1px,
+    transparent 1px,
+    transparent 14px
+  );
+  background-size: 100% 4px;
+  background-repeat: no-repeat;
+  background-position: left bottom;
 }
 
-.liquid-progress-bead {
+.vernier-scale-fill {
   position: absolute;
-  right: -3px;
-  top: 50%;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  transform: translateY(-50%);
-  background: var(--c-signal-glow);
-  box-shadow: 0 0 10px color-mix(in srgb, var(--c-signal-glow) 80%, transparent);
-  animation: beadPulse 2s ease-in-out infinite;
+  left: 0;
+  bottom: -1px;
+  height: 2px;
+  background: var(--c-signal);
 }
 
-@keyframes beadPulse {
-  0%, 100% { transform: translateY(-50%) scale(0.9); opacity: 0.78; }
-  50% { transform: translateY(-50%) scale(1.3); opacity: 1; }
+.vernier-scale-needle {
+  position: absolute;
+  right: -1px;
+  bottom: -3px;
+  width: 2px;
+  height: 9px;
+  background: var(--c-signal);
+  border-radius: 1px;
 }
 
-/* Living Vessel Internal Liquid Sway, Frond Drift & Rising Micro-Bubbles */
+.vernier-scale-readout {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+
+/* Tactile Paper-Indent Press & Calligraphic Nib Choreography */
+.btn:active:not(:disabled),
+.topbar-instrument-btn:active:not(:disabled),
+.cmd-preset-chip:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+/* Living Mini-Vessel Internal Botanical Sway & Meniscus Tension */
 .vessel-frond-sway {
   transform-origin: 42px 74px;
-  animation: vesselFrondDrift 6.5s ease-in-out infinite alternate;
+  animation: vesselFrondDrift 7.2s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate;
 }
 
 .vessel-meniscus-breathe {
   transform-origin: 46px 40px;
-  animation: vesselMeniscusBreathe 4.8s ease-in-out infinite;
+  animation: vesselMeniscusBreathe 5.4s cubic-bezier(0.37, 0, 0.63, 1) infinite;
 }
 
 .vessel-micro-bubble {
-  animation: vesselBubbleRise 4.2s ease-in-out infinite;
+  animation: vesselBubbleRise 4.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
 }
 
 .vessel-micro-bubble.b-2 {
-  animation-delay: 1.8s;
-  animation-duration: 5.1s;
+  animation-delay: 2.1s;
+  animation-duration: 5.6s;
 }
 
 @keyframes vesselFrondDrift {
-  0% { transform: rotate(-1.6deg) skewX(-0.8deg); }
-  100% { transform: rotate(1.8deg) skewX(0.9deg); }
+  0% { transform: rotate(-1.3deg) skewX(-0.6deg); }
+  100% { transform: rotate(1.5deg) skewX(0.7deg); }
 }
 
 @keyframes vesselMeniscusBreathe {
   0%, 100% { transform: translateY(0px) scaleX(1); }
-  50% { transform: translateY(-1.2px) scaleX(1.015); }
+  50% { transform: translateY(-0.9px) scaleX(1.012); }
 }
 
 @keyframes vesselBubbleRise {
-  0% { transform: translateY(8px) scale(0.6); opacity: 0; }
-  30% { opacity: 0.65; }
-  85% { opacity: 0.4; }
-  100% { transform: translateY(-16px) scale(1.05); opacity: 0; }
+  0% { transform: translateY(7px) scale(0.65); opacity: 0; }
+  28% { opacity: 0.55; }
+  85% { opacity: 0.32; }
+  100% { transform: translateY(-15px) scale(1); opacity: 0; }
 }
 
-/* Evolutionary Stage Unlock Shimmer */
 .liquid-horizon-step:not(.is-locked) .liquid-horizon-num {
-  transition: transform 280ms var(--ios-spring), background 240ms ease, box-shadow 240ms ease;
+  transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1), background 200ms ease, box-shadow 200ms ease;
 }
 
 .liquid-horizon-step.is-active .liquid-horizon-num {
@@ -1747,15 +1805,15 @@ html[data-theme='dark'] .pavilion-auth-card {
 }
 
 .specimen-slip {
-  transition: transform 180ms var(--ios-spring), border-color 160ms ease, background 160ms ease, box-shadow 180ms ease;
+  transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1), border-color 150ms ease, background 150ms ease, box-shadow 160ms ease;
 }
 
 .specimen-slip:hover {
-  transform: translateY(-1.5px);
+  transform: translateY(-1px);
 }
 
 .specimen-slip:active {
-  transform: translateY(0px) scale(0.975);
+  transform: translateY(0.5px);
 }
 
 .pavilion-art-column {
@@ -2796,10 +2854,17 @@ html[data-theme='dark'] .pavilion-auth-card {
   align-items: center;
   gap: 2px;
   padding: 2px;
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
   border-radius: var(--radius-leaf);
   background: color-mix(in srgb, var(--well) 78%, transparent);
   border: 1px solid var(--line);
   position: relative;
+}
+
+.spring-seg-bar::-webkit-scrollbar {
+  display: none;
 }
 
 .spring-seg-btn {
@@ -3683,69 +3748,462 @@ html[data-theme='dark'] .pavilion-auth-card {
 }
 
 /* ==========================================================================
-   Responsive Breakpoints
+   Global Multi-Tier Responsive Architecture (320px Phones -> 4K Ultrawide)
    ========================================================================== */
+
+/* Tier 1: 2K / 4K / Ultrawide Desktops (1640px+) */
+@media (min-width: 1640px) {
+  .studio-shell {
+    grid-template-columns: 248px minmax(0, 1fr);
+    margin: 20px auto;
+    max-width: 2160px;
+  }
+  .studio-content {
+    width: min(1520px, 100%);
+    padding: 34px 46px 76px;
+  }
+  .page-doc {
+    max-width: 1240px;
+  }
+  .manuscript-paper {
+    max-width: 940px;
+  }
+  .pavilion-auth-card {
+    width: min(1260px, 100%);
+    min-height: 700px;
+  }
+  .vessel-specimen-grid.cols-shelf {
+    grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
+  }
+}
+
+/* Tier 2: Compact Laptops & Tablet Landscape (<= 1180px) */
 @media (max-width: 1180px) {
   .writer-layout,
   .writer-layout.left-hidden,
-  .writer-layout.right-hidden { grid-template-columns: 1fr; }
-  .wb-rail { border-right: 0; border-bottom: 1px solid var(--line); }
-  .wb-rail.is-right { border-left: 0; border-top: 1px solid var(--line); }
-  .split-grid, .wb-split-grid, .pavilion-hero-spread { grid-template-columns: 1fr; }
-  .gate-stepper { flex-wrap: wrap; }
-  .grid-4, .lore-matrix-grid, .saga-profile-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .writer-layout.right-hidden {
+    grid-template-columns: 1fr;
+  }
+  .wb-rail {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .wb-rail.is-right {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+  .split-grid,
+  .wb-split-grid,
+  .pavilion-hero-spread {
+    grid-template-columns: 1fr;
+  }
+  .gate-stepper {
+    flex-wrap: wrap;
+  }
+  .gate-step {
+    flex: 1 1 200px;
+    border-bottom: 1px solid var(--line);
+  }
+  .grid-4,
+  .lore-matrix-grid,
+  .saga-profile-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .studio-content {
+    padding: 22px 22px 58px;
+  }
 }
 
+/* Tier 3: Tablet Portrait (<= 920px) */
 @media (max-width: 920px) {
-  .pavilion-auth-card { grid-template-columns: 1fr; }
-  .pavilion-art-column { min-height: 360px; }
-  .pavilion-content-column { padding: 26px 26px 28px; }
+  .palimpsest-folio-ruler {
+    display: none;
+  }
+  .pavilion-sanctuary-screen {
+    padding: 16px;
+    align-items: flex-start;
+  }
+  .pavilion-auth-card {
+    grid-template-columns: 1fr;
+    min-height: 0;
+    border-radius: 22px;
+  }
+  .pavilion-art-column {
+    min-height: 250px;
+    max-height: 290px;
+    border-bottom: 1px solid var(--line);
+  }
+  .botanical-pavilion-canvas {
+    object-position: center bottom;
+  }
+  .pavilion-content-column {
+    padding: 24px 24px 26px;
+  }
+  .liquid-horizon-vessel {
+    border-left: 0;
+    padding-left: 4px;
+  }
 }
 
+/* Tier 4: Small Tablet & Large Phone Navigation Drawer (<= 820px) */
 @media (max-width: 820px) {
   .studio-shell,
   .studio-shell.collapsed {
     grid-template-columns: 1fr;
-    margin: 8px;
-    border-radius: 18px;
-    min-height: calc(100vh - 16px);
+    margin: 6px;
+    border-radius: 16px;
+    min-height: calc(100dvh - 12px);
   }
 
-  .mobile-menu-btn { display: inline-flex; }
+  .studio-main {
+    min-height: calc(100dvh - 12px);
+  }
+
+  .mobile-menu-btn {
+    display: inline-flex;
+  }
 
   .studio-sidebar {
     position: fixed;
     left: 0;
     top: 0;
     bottom: 0;
-    height: 100vh;
-    width: 256px;
-    transform: translateX(-104%);
-    transition: transform 280ms var(--ios-sheet);
+    height: 100dvh;
+    width: min(272px, 84vw);
+    transform: translateX(-105%);
+    transition: transform 260ms cubic-bezier(0.16, 1, 0.3, 1);
     z-index: 80;
-    box-shadow: 16px 0 42px rgba(0, 0, 0, 0.18);
+    box-shadow: 16px 0 42px rgba(0, 0, 0, 0.22);
+    overflow-y: auto;
   }
 
-  .studio-shell.mobile-open .studio-sidebar { transform: translateX(0); }
+  .studio-shell.mobile-open .studio-sidebar {
+    transform: translateX(0);
+  }
 
   .studio-shell.mobile-open .mobile-backdrop {
     display: block;
     position: fixed;
     inset: 0;
-    background: rgba(20, 28, 22, 0.42);
+    background: rgba(20, 28, 22, 0.44);
     backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
     z-index: 75;
   }
 
-  .kpi-card { border-right: 0; border-bottom: 1px solid var(--line); }
-  .kpi-card:last-child { border-bottom: 0; }
-  .grid-2, .catalog-index-list, .grid-4, .lore-matrix-grid, .saga-profile-grid, .pavilion-colophon { grid-template-columns: 1fr; }
-  .pavilion-colophon > div { border-right: 0; padding-right: 0; }
-  .col-8, .col-6, .col-4, .col-3, .col-9 { grid-column: span 12; }
-  .studio-topbar, .division-bar { padding-left: 16px; padding-right: 16px; }
-  .studio-content { padding: 18px 16px 54px; }
-  .wb-artboard-canvas { padding: 12px 12px 32px; }
-  .manuscript-textarea { padding: 22px 22px 36px 24px; min-height: 440px; }
+  .studio-topbar {
+    height: auto;
+    min-height: 48px;
+    padding: 7px 14px;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .breadcrumb {
+    max-width: 56vw;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .division-bar {
+    position: relative;
+    top: 0;
+    height: auto;
+    min-height: 38px;
+    padding: 4px 14px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .division-tabs-track {
+    width: 100%;
+    min-height: 34px;
+  }
+
+  .liquid-horizon-shell {
+    padding: 6px 8px 4px;
+    gap: 8px;
+  }
+
+  .liquid-horizon-track {
+    flex: 1 1 100%;
+  }
+
+  .liquid-horizon-step {
+    flex: 0 0 auto;
+    min-width: 152px;
+  }
+
+  .kpi-card {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .kpi-card:last-child {
+    border-bottom: 0;
+  }
+
+  .grid-2,
+  .catalog-index-list,
+  .grid-4,
+  .lore-matrix-grid,
+  .saga-profile-grid,
+  .pavilion-colophon {
+    grid-template-columns: 1fr;
+  }
+
+  .pavilion-colophon > div {
+    border-right: 0;
+    padding-right: 0;
+  }
+
+  .col-8, .col-6, .col-4, .col-3, .col-9 {
+    grid-column: span 12;
+  }
+
+  .studio-content,
+  .studio-shell.focus-mode .studio-content {
+    padding: 16px 14px 56px;
+  }
+
+  .wb-artboard-canvas {
+    padding: 12px 10px 32px;
+  }
+
+  .manuscript-textarea {
+    padding: 20px 18px 34px;
+    min-height: 400px;
+  }
+
+  .table-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+/* Tier 5: Standard Smartphones (<= 640px) */
+@media (max-width: 640px) {
+  html, body {
+    background-attachment: scroll;
+  }
+
+  .studio-shell,
+  .studio-shell.collapsed {
+    margin: 0;
+    border-radius: 0;
+    border: 0;
+    min-height: 100dvh;
+    box-shadow: none;
+  }
+
+  .studio-main {
+    min-height: 100dvh;
+  }
+
+  /* Edge-to-edge clean sanctuary card on phones with artwork sized above-the-fold */
+  .pavilion-sanctuary-screen {
+    padding: 8px;
+    min-height: 100dvh;
+  }
+
+  .pavilion-auth-card {
+    border-radius: 18px;
+  }
+
+  .pavilion-art-column {
+    min-height: 196px;
+    max-height: 224px;
+  }
+
+  .pavilion-content-column {
+    padding: 18px 16px 22px;
+    gap: 16px;
+  }
+
+  .pavilion-display-title {
+    font-size: 20px;
+    letter-spacing: 0.12em;
+  }
+
+  /* Prevent any inline gridColumn: 'span 2' from forcing 2 columns on mobile */
+  .grid-2,
+  .grid-3,
+  .grid-4,
+  .invariant-grid,
+  .dag-flow,
+  .kpi-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .grid-2 > *,
+  .grid-3 > *,
+  .grid-4 > *,
+  .rule-grid-12 > * {
+    grid-column: 1 / -1 !important;
+  }
+
+  .inspector-prop-row {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+
+  /* Compact Topbar Instrument Strip for 360-430px widths */
+  .topbar-instrument-strip {
+    height: 32px;
+  }
+
+  .topbar-instrument-btn {
+    padding: 0 9px;
+  }
+
+  .topbar-instrument-btn span:not(.status-dot) {
+    display: none;
+  }
+
+  .page-head {
+    align-items: flex-start;
+    gap: 12px;
+    padding-bottom: 14px;
+    margin-bottom: 16px;
+  }
+
+  .page-head h1 {
+    font-size: 20px;
+    letter-spacing: 0.06em;
+  }
+
+  .page-head .actions {
+    width: 100%;
+  }
+
+  .row {
+    flex-wrap: wrap;
+  }
+
+  .shelf-search-wrap {
+    flex: 1 1 100%;
+    max-width: none;
+  }
+
+  .animated-placeholder-overlay {
+    max-width: 58%;
+  }
+
+  .chamber-flow-footer {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .chamber-flow-footer .actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .disclosure-head {
+    padding: 11px 13px;
+  }
+
+  .disclosure-body,
+  .card {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  .disclosure-summary {
+    white-space: normal;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+  }
+
+  /* Mobile Bottom-Sheet Modals & Full-Screen Slide-Over Assistant */
+  .modal-backdrop {
+    padding: 0;
+    align-items: flex-end;
+  }
+
+  .modal-panel {
+    width: 100% !important;
+    max-width: 100% !important;
+    max-height: 92dvh;
+    border-radius: 18px 18px 0 0;
+    margin: 0;
+    padding-bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .copilot-sheet {
+    width: 100vw;
+    height: 100dvh;
+  }
+
+  .copilot-fab {
+    right: 14px;
+    bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+    height: 38px;
+  }
+
+  .toast-stack {
+    left: 12px;
+    right: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    max-width: none;
+  }
+
+  /* Prevent iOS Safari input auto-zoom while preserving clean rhythm */
+  input:not([type='checkbox']):not([type='radio']):not([type='range']),
+  select,
+  textarea,
+  .input {
+    font-size: 16px;
+  }
+
+  .vessel-specimen-grid.cols-shelf {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 10px;
+  }
+}
+
+/* Tier 6: Compact & Ultra-Compact Phones (320px - 400px) */
+@media (max-width: 400px) {
+  .studio-topbar {
+    padding: 6px 10px;
+  }
+
+  .breadcrumb {
+    max-width: 44vw;
+    font-size: 11px;
+  }
+
+  .studio-content,
+  .studio-shell.focus-mode .studio-content {
+    padding: 12px 10px 52px;
+  }
+
+  .pavilion-content-column {
+    padding: 14px 12px 18px;
+  }
+
+  .vessel-specimen-grid {
+    gap: 8px 6px;
+  }
+
+  .vessel-specimen-grid.cols-shelf {
+    grid-template-columns: 1fr;
+  }
+
+  .vessel-specimen-title {
+    font-size: 11px;
+  }
+
+  .liquid-horizon-step {
+    min-width: 136px;
+    padding: 8px 10px 11px;
+  }
+
+  .word-chip-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

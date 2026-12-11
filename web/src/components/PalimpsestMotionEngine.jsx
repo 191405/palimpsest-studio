@@ -1,41 +1,38 @@
-import React, { useRef } from 'react';
+import React from 'react';
 import { motion } from 'framer-motion';
 
 /**
- * PALIMPSEST Evolutionary Motion Language:
- * Rooted in physical vellum strata, blown-glass celadon caustics,
- * capillary meniscus tension, and sumi-ink calligraphy strokes.
+ * PALIMPSEST Archival & Calligraphic Motion Engine (Zero Generic AI Glows/Blobs):
+ * Built around letterpress registration crop-marks, palimpsest clip-mask folio unveils,
+ * and engraved vernier caliper scales.
  */
 
-export const PALIMPSEST_EASE = [0.19, 1, 0.22, 1];
+export const PALIMPSEST_EASE = [0.16, 1, 0.3, 1];
 
 export const MENISCUS_SPRING = {
   type: 'spring',
-  stiffness: 320,
-  damping: 32,
-  mass: 0.9
+  stiffness: 380,
+  damping: 34,
+  mass: 0.82
 };
 
 /**
- * Whisper-fine ambient celadon caustic ribbon + drifting ink motes.
- * Zero pointer interference, GPU-composited only, automatically disabled under prefers-reduced-motion.
+ * Architectural Folio Marginalia Ruler:
+ * Crisp 1px engraved millimeter ticks along the outer folio margin — zero blurred blobs.
  */
 export function PalimpsestAmbientStrata({ subtle = true }) {
   return (
-    <div className={`palimpsest-ambient-strata ${subtle ? 'is-subtle' : ''}`} aria-hidden="true">
-      <span className="caustic-ribbon ribbon-1" />
-      <span className="caustic-ribbon ribbon-2" />
-      <span className="strata-mote m-1" />
-      <span className="strata-mote m-2" />
-      <span className="strata-mote m-3" />
-      <span className="strata-mote m-4" />
+    <div className={`palimpsest-folio-ruler ${subtle ? 'is-subtle' : ''}`} aria-hidden="true">
+      <div className="folio-ruler-rail is-left" />
+      <div className="folio-ruler-rail is-right" />
     </div>
   );
 }
 
 /**
- * Pointer-tracking Porcelain Card that projects a soft celadon-jade refractive caustic
- * light pool across its surface and rim as the cursor glides over it.
+ * Archival Registration Specimen Frame:
+ * Renders 4 razor-crisp L-shaped letterpress corner registration ticks (┌ ┐ └ ┘)
+ * that mechanically tighten inward by 2px when hovered or focused within.
  */
 export function CausticSpecimenCard({
   as = 'div',
@@ -44,61 +41,43 @@ export function CausticSpecimenCard({
   children,
   ...rest
 }) {
-  const ref = useRef(null);
-
-  const handleMove = (e) => {
-    const el = ref.current;
-    if (!el) return;
-    const rect = el.getBoundingClientRect();
-    const x = ((e.clientX - rect.left) / Math.max(1, rect.width)) * 100;
-    const y = ((e.clientY - rect.top) / Math.max(1, rect.height)) * 100;
-    el.style.setProperty('--mx', `${x.toFixed(1)}%`);
-    el.style.setProperty('--my', `${y.toFixed(1)}%`);
-  };
-
-  const handleLeave = () => {
-    const el = ref.current;
-    if (!el) return;
-    el.style.setProperty('--mx', '50%');
-    el.style.setProperty('--my', '20%');
-  };
-
   const Comp = motion[as] || motion.div;
 
   return (
     <Comp
-      ref={ref}
-      className={`caustic-specimen-card ${className}`.trim()}
+      className={`archival-registration-card ${className}`.trim()}
       style={style}
-      onPointerMove={handleMove}
-      onPointerLeave={handleLeave}
       {...rest}
     >
-      <span className="caustic-sheen-layer" aria-hidden="true" />
+      <span className="reg-corner reg-tl" aria-hidden="true" />
+      <span className="reg-corner reg-tr" aria-hidden="true" />
+      <span className="reg-corner reg-bl" aria-hidden="true" />
+      <span className="reg-corner reg-br" aria-hidden="true" />
       {children}
     </Comp>
   );
 }
 
 /**
- * Vellum-Layer Strata Reveal:
- * Settles onto the canvas with organic depth and an unfurling top ink-hairline.
+ * Palimpsest Clip-Mask Folio Unveil:
+ * Reveals content by scraping open a clean geometric inset clip-mask (zero blur, zero bounce)
+ * paired with a razor-sharp horizontal calligraphy rule sweep.
  */
 export function StrataReveal({ children, delay = 0, className = '', style = undefined, hairline = false }) {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 12, scale: 0.992 }}
-      animate={{ opacity: 1, y: 0, scale: 1 }}
-      transition={{ duration: 0.42, delay, ease: PALIMPSEST_EASE }}
+      initial={{ opacity: 0, clipPath: 'inset(0% 0% 10% 0% round 16px)', y: 6 }}
+      animate={{ opacity: 1, clipPath: 'inset(0% 0% 0% 0% round 16px)', y: 0 }}
+      transition={{ duration: 0.38, delay, ease: PALIMPSEST_EASE }}
       className={`strata-reveal-box ${className}`.trim()}
       style={style}
     >
       {hairline && (
         <motion.span
           className="strata-ink-hairline"
-          initial={{ scaleX: 0, opacity: 0 }}
-          animate={{ scaleX: 1, opacity: 1 }}
-          transition={{ duration: 0.65, delay: delay + 0.08, ease: PALIMPSEST_EASE }}
+          initial={{ scaleX: 0 }}
+          animate={{ scaleX: 1 }}
+          transition={{ duration: 0.52, delay: delay + 0.05, ease: PALIMPSEST_EASE }}
           aria-hidden="true"
         />
       )}
@@ -108,21 +87,29 @@ export function StrataReveal({ children, delay = 0, className = '', style = unde
 }
 
 /**
- * Living Liquid-Jade Capillary Progress Vein:
- * Smoothly fills across progressive stages with a glowing meniscus droplet at the tip.
+ * Mechanical Vernier Folio Scale:
+ * An engraved graduated caliper rule beneath progressive stages with a crisp
+ * sliding index needle (zero neon glow beads).
  */
-export function LiquidProgressVein({ progress = 0, className = '' }) {
+export function LiquidProgressVein({ progress = 0, stepText = '', className = '' }) {
   const clamped = Math.max(0, Math.min(100, Number(progress) || 0));
   return (
-    <div className={`liquid-progress-vein ${className}`.trim()} aria-hidden="true">
-      <motion.div
-        className="liquid-progress-fill"
-        initial={false}
-        animate={{ width: `${clamped}%` }}
-        transition={{ duration: 0.55, ease: PALIMPSEST_EASE }}
-      >
-        {clamped > 2 && clamped < 100 && <span className="liquid-progress-bead" />}
-      </motion.div>
+    <div className={`vernier-scale-wrap ${className}`.trim()} aria-hidden="true">
+      <div className="vernier-scale-track">
+        <motion.div
+          className="vernier-scale-fill"
+          initial={false}
+          animate={{ width: `${clamped}%` }}
+          transition={{ duration: 0.46, ease: PALIMPSEST_EASE }}
+        />
+        <motion.span
+          className="vernier-scale-needle"
+          initial={false}
+          animate={{ left: `${clamped}%` }}
+          transition={{ duration: 0.46, ease: PALIMPSEST_EASE }}
+        />
+      </div>
+      {stepText && <span className="vernier-scale-readout">{stepText}</span>}
     </div>
   );
 }
